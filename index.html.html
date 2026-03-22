@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civilizaciones Antiguas - Portal Educativo</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        
+        /* 1. Variables y Reset Global: Para colores y medidas consistentes */
+        :root {
+            --color-primario: #2c3e50;    /* Azul oscuro para texto y header */
+            --color-secundario: #c0392b;  /* Rojo acento para enlaces y títulos */
+            --color-fondo: #ecf0f1;      /* Gris muy claro para el fondo */
+            --color-tarjeta: #ffffff;      /* Blanco para las tarjetas de contenido */
+            --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --sombra: 0 4px 6px rgba(0,0,0,0.1);
+            --espaciado: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Importante para el diseño responsivo */
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 2. Encabezado (Header) */
+        header {
+            background-color: var(--color-primario);
+            color: white;
+            padding: calc(var(--espaciado) * 2);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* 3. Menú de Navegación */
+        nav {
+            background-color: #34495e; /* Un tono más claro del primario */
+            position: sticky; /* Se queda fijo al hacer scroll */
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--sombra);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex; /* Menú horizontal */
+            justify-content: center;
+            flex-wrap: wrap; /* Para móviles: se ajusta si no cabe */
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--color-secundario);
+        }
+
+        /* 4. Contenedor Principal (Main) */
+        main {
+            max-width: 1200px; /* Ancho máximo para pantallas grandes */
+            margin: 0 auto;    /* Centra el contenido */
+            padding: var(--espaciado);
+        }
+
+        /* 5. Estilos de las Secciones Informativas */
+        .seccion-info {
+            background-color: var(--color-tarjeta);
+            padding: calc(var(--espaciado) * 1.5);
+            margin-bottom: calc(var(--espaciado) * 1.5);
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+        }
+
+        .seccion-info h2 {
+            color: var(--color-secundario);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .seccion-info p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* 6. Diseño de Tarjetas de Contenido (Grid) */
+        .contenedor-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo automático */
+            gap: var(--espaciado);
+            margin-top: calc(var(--espaciado) * 1.5);
+        }
+
+        .tarjeta {
+            background-color: var(--color-tarjeta);
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+            overflow: hidden; /* Para que la imagen respete los bordes redondeados */
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px); /* Efecto al pasar el mouse */
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Imagen de marcador de posición para las tarjetas */
+        .tarjeta-imagen {
+            height: 180px;
+            background-color: #bdc3c7; /* Gris para la imagen */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .tarjeta-contenido {
+            padding: var(--espaciado);
+        }
+
+        .tarjeta-contenido h3 {
+            color: var(--color-primario);
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-contenido ul {
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .tarjeta-contenido ul li {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        /* Viñeta personalizada con CSS */
+        .tarjeta-contenido ul li::before {
+            content: "•";
+            color: var(--color-secundario);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* 7. Pie de Página (Footer) */
+        footer {
+            background-color: var(--color-primario);
+            color: white;
+            text-align: center;
+            padding: var(--espaciado);
+            margin-top: calc(var(--espaciado) * 2);
+        }
+
+        /* 8. Estilos Responsivos Adicionales para Móviles */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column; /* Menú vertical en móviles */
+                text-align: center;
+            }
+            
+            nav ul li a {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Civilizaciones del Mundo Antiguo</h1>
+        <p>Un viaje educativo por las bases de la historia universal.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduccion">Inicio</a></li>
+            <li><a href="#mesoamerica">Mesoamérica</a></li>
+            <li><a href="#clasica">Antigüedad Clásica</a></li>
+            <li><a href="#grandes-rios">Civilizaciones de Ríos</a></li>
+            <li><a href="#extremo-oriente">Extremo Oriente</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section id="introduccion" class="seccion-info">
+            <h2>Introducción a la Historia Antigua</h2>
+            <p>Esta página web está diseñada para ofrecer un compendio integral sobre las características más notables de las grandes civilizaciones antiguas. A través de este portal, podrás explorar y comparar aspectos clave como su forma de gobierno, su estructura social, sus sistemas legales y el estatus de sus ciudadanos.</p>
+            <p>Explora las diferentes secciones utilizando el menú superior para descubrir el legado de cada una de estas culturas fundamentales.</p>
+        </section>
+
+        <section id="mesoamerica">
+            <div class="seccion-info">
+                <h2>Mesoamérica</h2>
+                <p>Las civilizaciones mesoamericanas se caracterizaron por su profunda religiosidad y complejas estructuras sociales, compartiendo una base teocrática pero con diferencias significativas en su organización y control territorial.</p>
+                
+                <div class="contenedor-tarjetas">
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Azteca</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Azteca</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Teocracia Militar centralizada.</li>
+                                <li><strong>Líder:</strong> Huey Tlatoani.</li>
+                                <li><strong>Leyes:</strong> Muy estrictas, tribunales locales. Castigos severos (muerte, esclavitud).</li>
+                                <li><strong>Sociedad:</strong> Mujeres domésticas/comerciales. Hombres libres (guerreros/agricultores).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Maya</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Maya</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Ciudades-Estado independientes.</li>
+                                <li><strong>Líder:</strong> Halach Uinic.</li>
+                                <li><strong>Leyes:</strong> Basadas en la deuda y compensación. Esclavitud como castigo.</li>
+                                <li><strong>Sociedad:</strong> Mujeres nobles con poder político. Hombres libres agricultores.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clasica">
+            <div class="seccion-info">
+                <h2>Antigüedad Clásica</h2>
+                <p>Grecia y Roma sentaron las bases del pensamiento político y el derecho occidental, evolucionando desde formas autoritarias hacia la participación ciudadana.</p>
+                
+                <div class="contenedor-tarjetas">
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Griega</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Griega</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Democracia (Atenas) u Oligarquía (Esparta) en Ciudades-Estado (Polis).</li>
+                                <li><strong>Leyes:</strong> Códigos de Solón/Dracón. Castigo temido: Ostracismo (destierro).</li>
+                                <li><strong>Sociedad:</strong> Mujeres sin ciudadanía. Ciudadanos políticos. Esclavos por deuda/guerra.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Romana</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Romana</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> De Monarquía a República (Senado) y luego Imperio.</li>
+                                <li><strong>Leyes:</strong> Creadores del Derecho Romano (Las XII Tablas). Castigos como la crucifixión.</li>
+                                <li><strong>Sociedad:</strong> Mujeres (matronas) influyentes. Ciudadanos (Patricios/Plebeyos). Esclavos fundamentales.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="grandes-rios">
+            <div class="seccion-info">
+                <h2>Civilizaciones de los Grandes Ríos</h2>
+                <p>En Egipto y la India antigua, la geografía y la religión estaban intrínsecamente ligadas, dictando la ley y la estructura social.</p>
+                
+                <div class="contenedor-tarjetas">
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Egipcia</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Egipcia</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Teocracia Absoluta Divine (Faraón).</li>
+                                <li><strong>Leyes:</strong> Basadas en Ma'at (equilibrio). Castigos como trabajos forzados o mutilación.</li>
+                                <li><strong>Sociedad:</strong> Mujeres con altos derechos legales. Hombres libres escribas o campesinos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Hindú</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Hindú</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Monarquías Teocráticas divididas en reinos.</li>
+                                <li><strong>Leyes:</strong> Leyes de Manú. Castigo según la casta.</li>
+                                <li><strong>Sociedad:</strong> Rígido sistema de Castas. Mujeres subordinadas. Esclavos "intocables" fuera de casta.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="extremo-oriente">
+            <div class="seccion-info">
+                <h2>Extremo Oriente</h2>
+                <p>Las civilizaciones del lejano oriente se organizaron bajo principios de jerarquía, honor y una burocracia eficiente.</p>
+                
+                <div class="contenedor-tarjetas">
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen China</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura China</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Imperio Dinástico centralizado ("Mandato del Cielo").</li>
+                                <li><strong>Leyes:</strong> Legalismo y Confucianismo. Exámenes imperiales. Castigos severos.</li>
+                                <li><strong>Sociedad:</strong> Mujeres muy subordinadas. Hombres libres eruditos o agricultores.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-imagen">Imagen Japonesa</div>
+                        <div class="tarjeta-contenido">
+                            <h3>Cultura Japonesa</h3>
+                            <ul>
+                                <li><strong>Gobierno:</strong> Feudalismo Militar (Dual: Emperador y Shogún).</li>
+                                <li><strong>Leyes:</strong> Código Taiho/Bushido. Castigos de honor (Seppuku).</li>
+                                <li><strong>Sociedad:</strong> Mujeres guardianas del honor. Élites Samuráis. Esclavitud casi inexistente.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2023 Portal Educativo de Historia Antigua. Información sintetizada para estudiantes.</p>
+    </footer>
+
+</body>
+</html>
